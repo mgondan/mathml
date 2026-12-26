@@ -1,4 +1,5 @@
 % p-value
+:- discontiguous math_hook/4.
 
 math_hook(pval(A), M, Flags, Flags1) :-
     M = A,
