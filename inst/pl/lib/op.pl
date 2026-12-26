@@ -726,7 +726,7 @@ prec(choose(_, _), P, _Flags)
  => P = 0.
 
 type(choose(_, _), T, _Flags)
- => T = paren.
+ => T = [paren].
 
 math(lchoose(N, K), M)
  => M = log(choose(N, K)).
@@ -2109,7 +2109,7 @@ paren(paren(A), P, Flags)
     succ(P0, P).
 
 type(paren(_), T, _Flags)
- => T = paren.
+ => T = [paren].
 
 ml(parentheses(A), M, Flags)
  => ml(A, X, Flags),
@@ -2123,7 +2123,7 @@ paren(parentheses(_), P, _Flags)
  => P = 1.
 
 type(parentheses(_), T, _Flags)
- => T = paren.
+ => T = [paren].
 
 ml(brackets(A), M, Flags)
  => ml(A, X, Flags),
@@ -2137,7 +2137,7 @@ paren(brackets(_), P, _Flags)
  => P = 2.
 
 type(brackets(_), T, _Flags)
- => T = paren.
+ => T = [paren].
 
 ml(braces(A), M, Flags)
  => ml(A, X, Flags),
@@ -2151,7 +2151,7 @@ paren(braces(_), P, _Flags)
  => P = 3.
 
 type(braces(_), T, _Flags)
- => T = paren.
+ => T = [paren].
 
 % Lists of things
 math([H], M)
