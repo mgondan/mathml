@@ -1997,19 +1997,39 @@ denoting(denote(A, Expr, Info), Den, Flags)
 
 % Render abbreviations
 %
+% For rendering math symbols, e.g., "with ~m denoting the observed ~m-statistic"-[t]
+ml(denoting(A, Expr, Info-List), X, Flags)
+ => ml(A = Expr, AExpr, Flags),
+    maplist(ml_(Flags), List, List2),
+    split_string(Info, "~", "m", Parts),
+    zip(Parts, [AExpr | List2], [], L),
+    X = span(L).
+
 ml(denoting(A, Expr, Info), X, Flags)
  => ml(A = Expr, AExpr, Flags),
-    sub_string(Info, Before, _, After, "~m"),
-    sub_atom(Info, 0, Before, _, S1),
-    sub_string(Info, _, After, 0, S2),
-    X = span([S1, math(AExpr), S2]).
+    split_string(Info, "~", "m", Parts),
+    zip(Parts, [AExpr], [], L),
+    X = span(L).
 
 jax(denoting(A, Expr, Info), X, Flags)
  => jax(A = Expr, AExpr, Flags),
-    sub_string(Info, Before, _, After, "~m"),
-    sub_atom(Info, 0, Before, _, S1),
-    sub_string(Info, _, After, 0, S2),
+    split_string(Info, "~", "m", [S1, S2]),
     format(string(X), "~w$~w$~w", [S1, AExpr, S2]).
+
+% To concatenate the splitted string
+zip([], [], Res, Res).
+
+zip([], [H | T], Acc, Res) :-
+    append(Acc, [H], L),
+    zip([], T, L, Res).
+
+zip([H | T], [], Acc, Res) :-
+    append(Acc, [H], L),
+    zip(T, [], L, Res).
+
+zip([H1 | T1], [H2 | T2], Acc, Res) :-
+    append(Acc, [H1, math(H2)], L),
+    zip(T1, T2, L, Res).
 
 type(denoting(A, _, _), Type, Flags)
  => type(A, Type, Flags).
